@@ -1,0 +1,11 @@
+<launch>
+    <include file="$(find robot_description)/launch/simulation.launch"/>
+
+    <include file="$(find robot_navigation)/launch/navigation_stack.launch">
+        <arg name="simulation" value= "false"/> 
+        <arg name="planner"  value="teb"/> 
+    </include>
+
+    <include file="$(find robot_navigation)/launch/rviz/navigation_rviz.launch"/>
+
+</launch>

@@ -1,0 +1,8 @@
+<launch> 
+  <arg name="model" />  
+  <param name="robot_description" command="$(find xacro)/xacro $(find robot_description)/urdf/robot_description.urdf --inorder" />
+  <node
+    name="robot_state_publisher"
+    pkg="robot_state_publisher"
+    type="robot_state_publisher" />
+</launch>

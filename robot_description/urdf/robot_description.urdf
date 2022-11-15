@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-1-g15f4949  Build Version: 1.6.7594.29634
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot name="robot_description" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:property name="lidar_type" default="$(env LIDAR_TYPE)"/>
+
+  <link
+    name="base_footprint">
+  </link>
+  <joint
+    name="base_footprint_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0.078"
+      rpy="0 0 0" />
+    <parent
+      link="base_footprint" />
+    <child
+      link="base_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0122364829017465 -0.000404057892084323 0.125785448017307"
+        rpy="0 0 0" />
+      <mass
+        value="0.684978129187124" />
+      <inertia
+        ixx="0.00354315733401786"
+        ixy="7.91880564822791E-07"
+        ixz="-1.63705810766853E-07"
+        iyy="0.00403179135167934"
+        iyz="-1.52216463972813E-07"
+        izz="0.00432786345604145" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="left_front_wheel_link">
+    <inertial>
+      <origin
+        xyz="0 2.7728E-07 0.00017522"
+        rpy="0 0 0" />
+      <mass
+        value="0.87209" />
+      <inertia
+        ixx="0.001446"
+        ixy="1.4364E-21"
+        ixz="1.0948E-19"
+        iyy="0.001446"
+        iyz="1.7804E-06"
+        izz="0.0025711" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/left_front_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/left_front_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_front_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.128 0.15065 -4.5101E-05"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_front_wheel_link" />
+    <axis
+      xyz="0 0.0015825 1" />
+  </joint>
+  <link
+    name="left_rear_wheel_link">
+    <inertial>
+      <origin
+        xyz="0 2.7728E-07 0.00017522"
+        rpy="0 0 0" />
+      <mass
+        value="0.87209" />
+      <inertia
+        ixx="0.001446"
+        ixy="-7.557E-21"
+        ixz="1.7916E-19"
+        iyy="0.001446"
+        iyz="1.7804E-06"
+        izz="0.0025711" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/left_rear_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/left_rear_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_rear_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="-0.128 0.15065 -4.5101E-05"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_rear_wheel_link" />
+    <axis
+      xyz="0 0.0015825 1" />
+  </joint>
+  <link
+    name="right_front_wheel_link">
+    <inertial>
+      <origin
+        xyz="0 2.7728E-07 0.00017522"
+        rpy="0 0 0" />
+      <mass
+        value="0.87209" />
+      <inertia
+        ixx="0.001446"
+        ixy="-2.3505E-20"
+        ixz="-3.8253E-19"
+        iyy="0.001446"
+        iyz="1.7804E-06"
+        izz="0.0025711" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/right_front_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/right_front_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_front_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.128 -0.150645596304385 -4.51005922697985E-05"
+      rpy="-1.5707963267949 0 3.14159265358979" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_front_wheel_link" />
+    <axis
+      xyz="0 -0.00158247692175349 -0.999998747882612" />
+  </joint>
+  <link
+    name="right_rear_wheel_link">
+    <inertial>
+      <origin
+        xyz="0 2.7728E-07 0.00017522"
+        rpy="0 0 0" />
+      <mass
+        value="0.87209" />
+      <inertia
+        ixx="0.001446"
+        ixy="-1.0042E-21"
+        ixz="-3.7274E-19"
+        iyy="0.001446"
+        iyz="1.7804E-06"
+        izz="0.0025711" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/right_rear_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/right_rear_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_rear_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="-0.128 -0.15065 -4.5101E-05"
+      rpy="-1.5708 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_rear_wheel_link" />
+    <axis
+      xyz="0 -0.0015825 -1" />
+  </joint>
+  <link
+    name="imu">
+  </link>
+  <joint
+    name="imu_joint"
+    type="fixed">
+    <origin
+      xyz="-0.0015 0.0265 0.031895"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="imu" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Sonar_1">
+  </link>
+  <joint
+    name="Sonar_1_joint"
+    type="fixed">
+    <origin
+      xyz="0.203 0 0.042895"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Sonar_1" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Sonar_2">
+  </link>
+  <joint
+    name="Sonar_2_joint"
+    type="fixed">
+    <origin
+      xyz="0 -0.113 0.074895"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="Sonar_2" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Sonar_3">
+  </link>
+  <joint
+    name="Sonar_3_joint"
+    type="fixed">
+    <origin
+      xyz="-0.203 0 0.042895"
+      rpy="0 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="Sonar_3" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Sonar_4">
+  </link>
+  <joint
+    name="Sonar_4_joint"
+    type="fixed">
+    <origin
+      xyz="0 0.113 0.074895"
+      rpy="0 0 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="Sonar_4" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+
+  <xacro:if value="${lidar_type == 'rplidar'}">
+  <link
+    name="base_laser_link">
+    <inertial>
+      <origin
+        xyz="0.017613 -5.1695E-05 -0.027921"
+        rpy="0 0 0" />
+      <mass
+        value="7.1454" />
+      <inertia
+        ixx="0.35495"
+        ixy="-9.5859E-05"
+        ixz="0.012781"
+        iyy="0.35763"
+        iyz="-4.962E-05"
+        izz="0.19536" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/base_rplidar_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/base_rplidar_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="base_laser_joint"
+    type="fixed">
+    <origin
+      xyz="0.012833 0 0.1509"
+      rpy="0 0 -3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="base_laser_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  </xacro:if>
+
+  <xacro:if value="${lidar_type == 'nvilidar'}">
+  <link
+    name="base_laser_link">
+    <inertial>
+      <origin
+        xyz="5.2042E-18 -3.2657E-19 -0.026522"
+        rpy="0 0 0" />
+      <mass
+        value="0.13844" />
+      <inertia
+        ixx="8.003E-05"
+        ixy="3.9776E-21"
+        ixz="4.2176E-21"
+        iyy="8.003E-05"
+        iyz="-2.8381E-21"
+        izz="4.797E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/base_nvilidar_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/base_nvilidar_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="base_laser_joint"
+    type="fixed">
+    <origin
+      xyz="0.0155 0 0.5129"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="base_laser_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  </xacro:if>
+
+  <xacro:if value="${lidar_type == 'rslidar'}">
+  <link
+    name="base_laser_link">
+    <inertial>
+      <origin
+        xyz="-0.00051658 1.6917E-06 -0.015018"
+        rpy="0 0 0" />
+      <mass
+        value="0.79802" />
+      <inertia
+        ixx="0.0012676"
+        ixy="-6.9738E-10"
+        ixz="-3.8537E-05"
+        iyy="0.0012809"
+        iyz="6.2076E-08"
+        izz="0.00099449" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/base_rslidar_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/base_rslidar_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="base_laser_joint"
+    type="fixed">
+    <origin
+      xyz="0.04 0 0.5194"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="base_laser_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  </xacro:if>
+
+  <link
+    name="camera_link">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0" />
+      <inertia
+        ixx="0"
+        ixy="0"
+        ixz="0"
+        iyy="0"
+        iyz="0"
+        izz="0" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/camera_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_description/meshes/camera_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera_joint"
+    type="fixed">
+    <origin
+      xyz="0.1095 0 0.483945253357142"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="camera_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

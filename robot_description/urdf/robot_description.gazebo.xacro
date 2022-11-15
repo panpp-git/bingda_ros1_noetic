@@ -1,0 +1,289 @@
+<?xml version="1.0"?>
+<robot name="robot_description" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:arg name="laser_visual" default="false"/>
+  <xacro:arg name="sonar_visual" default="true"/>
+  <xacro:arg name="imu_visual"   default="false"/>
+  <xacro:arg name="robot_name" default=""/>
+  <xacro:arg name="sonar_min_angle" default="-0.05"/>
+  <xacro:arg name="sonar_max_angle" default="0.05"/>
+
+  <gazebo reference="$(arg robot_name)/base_link">
+    <mu1>0.1</mu1>
+    <mu2>0.1</mu2>
+    <kp>500000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>1.0</maxVel>
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+
+  <gazebo reference="$(arg robot_name)/left_front_wheel_link">
+    <mu1>10000000</mu1>
+    <mu2>10000000</mu2>
+    <kp>10000000</kp>
+    <kd>1.0</kd>
+    <!-- <minDepth>0.001</minDepth>
+    <maxVel>1.0</maxVel>
+    <fdir1>1 0 0</fdir1> -->
+    <material>Gazebo/FlatBlack</material>
+  </gazebo>
+
+  <gazebo reference="$(arg robot_name)/right_front_wheel_link">
+    <mu1>10000000</mu1>
+    <mu2>10000000</mu2>
+    <kp>10000000</kp>
+    <kd>1.0</kd>
+    <!-- <minDepth>0.001</minDepth>
+    <maxVel>1.0</maxVel>
+    <fdir1>1 0 0</fdir1> -->
+    <material>Gazebo/FlatBlack</material>
+  </gazebo>
+
+  <gazebo reference="$(arg robot_name)/left_rear_wheel_link">
+    <mu1>10000000</mu1>
+    <mu2>10000000</mu2>
+    <kp>10000000</kp>
+    <kd>1.0</kd>
+    <!-- <minDepth>0.001</minDepth>
+    <maxVel>1.0</maxVel>
+    <fdir1>1 0 0</fdir1> -->
+    <material>Gazebo/FlatBlack</material>
+  </gazebo>
+
+  <gazebo reference="$(arg robot_name)/right_rear_wheel_link">
+    <mu1>10000000</mu1>
+    <mu2>10000000</mu2>
+    <kp>10000000</kp>
+    <kd>1.0</kd>
+    <!-- <minDepth>0.001</minDepth>
+    <maxVel>1.0</maxVel>
+    <fdir1>1 0 0</fdir1> -->
+    <material>Gazebo/FlatBlack</material>
+  </gazebo>
+
+  <gazebo reference="$(arg robot_name)/base_laser_link">
+    <material>Gazebo/FlatBlack</material>
+    <sensor type="ray" name="lidar_sensor">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>$(arg laser_visual)</visualize>
+      <update_rate>7</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>0.5</resolution>
+            <min_angle>0.0</min_angle>     
+            <max_angle>6.28319</max_angle>   
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.120</min>
+          <max>12.0</max>
+          <resolution>0.015</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </ray>
+      <plugin name="gazebo_ros_rplidar_controller" filename="libgazebo_ros_laser.so">
+        <topicName>scan</topicName>
+        <frameName>base_laser_link</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="$(arg robot_name)/imu">
+    <sensor type="imu" name="imu">
+      <always_on>true</always_on>
+      <visualize>$(arg imu_visual)</visualize>
+    </sensor>
+    <material>Gazebo/FlatBlack</material>
+  </gazebo>
+
+   <gazebo>
+    <plugin name="imu_plugin" filename="libgazebo_ros_imu.so">
+      <alwaysOn>true</alwaysOn>
+      <bodyName>$(arg robot_name)/imu</bodyName>  
+      <frameName>imu</frameName>
+      <topicName>imu</topicName>
+      <serviceName>imu_service</serviceName>
+      <gaussianNoise>0.0</gaussianNoise>
+      <updateRate>0</updateRate>
+      <imu>
+        <noise>
+          <type>gaussian</type>
+          <rate>
+            <mean>0.0</mean>
+            <stddev>2e-4</stddev>
+            <bias_mean>0.0000075</bias_mean>
+            <bias_stddev>0.0000008</bias_stddev>
+          </rate>
+          <accel>
+            <mean>0.0</mean>
+            <stddev>1.7e-2</stddev>
+            <bias_mean>0.1</bias_mean>
+            <bias_stddev>0.001</bias_stddev>
+          </accel>
+        </noise>
+      </imu>
+    </plugin>
+  </gazebo> 
+
+  <gazebo reference="$(arg robot_name)/Sonar_1">
+    <material>Gazebo/FlatBlack</material>
+    <sensor type="ray" name="sonar1">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>$(arg sonar_visual)</visualize>
+      <update_rate>7</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>8</samples>
+            <resolution>1</resolution>
+            <min_angle>$(arg sonar_min_angle)</min_angle>
+            <max_angle>$(arg sonar_max_angle)</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.03</min>
+          <max>3</max>
+          <resolution>0.1</resolution>
+        </range>
+      </ray>
+      <plugin name="gazebo_ros_sonar_controller1" filename="libgazebo_ros_range.so">
+        <gaussianNoise>0.01</gaussianNoise>
+        <fov>0.2</fov>
+        <always_on>true</always_on>
+        <topicName>sonar_1</topicName>
+        <frameName>Sonar_1</frameName>
+        <radiation>ultrasound</radiation>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="$(arg robot_name)/Sonar_2">
+    <material>Gazebo/FlatBlack</material>
+    <sensor type="ray" name="sonar2">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>$(arg sonar_visual)</visualize>
+      <update_rate>7</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>8</samples>
+            <resolution>1</resolution>
+            <min_angle>$(arg sonar_min_angle)</min_angle>
+            <max_angle>$(arg sonar_max_angle)</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.03</min>
+          <max>3</max>
+          <resolution>0.1</resolution>
+        </range>
+      </ray>
+      <plugin name="gazebo_ros_sonar_controller2" filename="libgazebo_ros_range.so">
+        <gaussianNoise>0.01</gaussianNoise>
+        <fov>0.2</fov>
+        <always_on>true</always_on>
+        <topicName>sonar_2</topicName>
+        <frameName>Sonar_2</frameName>
+        <radiation>ultrasound</radiation>
+      </plugin>
+    </sensor>
+  </gazebo> 
+
+  <gazebo reference="$(arg robot_name)/Sonar_3">
+    <material>Gazebo/FlatBlack</material>
+    <sensor type="ray" name="sonar3">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>$(arg sonar_visual)</visualize>
+      <update_rate>7</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>8</samples>
+            <resolution>1</resolution>
+            <min_angle>$(arg sonar_min_angle)</min_angle>
+            <max_angle>$(arg sonar_max_angle)</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.03</min>
+          <max>3</max>
+          <resolution>0.1</resolution>
+        </range>
+      </ray>
+      <plugin name="gazebo_ros_sonar_controller3" filename="libgazebo_ros_range.so">
+        <gaussianNoise>0.01</gaussianNoise>
+        <fov>0.2</fov>
+        <always_on>true</always_on>
+        <topicName>sonar_3</topicName>
+        <frameName>Sonar_3</frameName>
+        <radiation>ultrasound</radiation>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="$(arg robot_name)/Sonar_4">
+    <material>Gazebo/FlatBlack</material>
+    <sensor type="ray" name="sonar4">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>$(arg sonar_visual)</visualize>
+      <update_rate>7</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>8</samples>
+            <resolution>1</resolution>
+            <min_angle>$(arg sonar_min_angle)</min_angle>
+            <max_angle>$(arg sonar_max_angle)</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.03</min>
+          <max>3</max>
+          <resolution>0.1</resolution>
+        </range>
+      </ray>
+      <plugin name="gazebo_ros_sonar_controller4" filename="libgazebo_ros_range.so">
+        <gaussianNoise>0.01</gaussianNoise>
+        <fov>0.2</fov>
+        <always_on>true</always_on>
+        <topicName>sonar_4</topicName>
+        <frameName>Sonar_4</frameName>
+        <radiation>ultrasound</radiation>
+      </plugin>
+    </sensor>
+  </gazebo> 
+
+  <gazebo>
+    <plugin name="robot_controller" filename="libgazebo_ros_skid_steer_drive.so">
+      <odometrySource>world</odometrySource>
+      <publishOdomTF>true</publishOdomTF>
+      <legacyMode>false</legacyMode>
+      <rosDebugLevel>na</rosDebugLevel>
+      <updateRate>100.0</updateRate>
+      <robotNamespace>/</robotNamespace>
+      <leftFrontJoint>left_front_wheel_joint</leftFrontJoint>
+      <rightFrontJoint>right_front_wheel_joint</rightFrontJoint>
+      <leftRearJoint>left_rear_wheel_joint</leftRearJoint>
+      <rightRearJoint>right_rear_wheel_joint</rightRearJoint>
+      <wheelSeparation>0.283</wheelSeparation>
+      <wheelDiameter>0.1524</wheelDiameter>
+      <robotBaseFrame>$(arg robot_name)/base_footprint</robotBaseFrame>
+      <torque>100</torque>
+      <topicName>cmd_vel</topicName>
+      <broadcastTF>true</broadcastTF>
+      <publishTf>true</publishTf>
+      <publishWheelTF>true</publishWheelTF>
+      <publishWheelJointState>true</publishWheelJointState>
+      <commandTopic>cmd_vel</commandTopic>
+      <odometryTopic>$(arg robot_name)/odom</odometryTopic>
+      <odometryFrame>$(arg robot_name)/odom</odometryFrame>
+    </plugin>
+  </gazebo>
+
+</robot>
