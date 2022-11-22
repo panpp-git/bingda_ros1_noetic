@@ -63,7 +63,7 @@ class line_follow:
         try:
             cv_image = self.bridge.imgmsg_to_cv2(data, "bgr8")
         except CvBridgeError as e:
-            print e
+            print (e)
         # conver image color from RGB to HSV    
         hsv_image = cv2.cvtColor(cv_image,cv2.COLOR_RGB2HSV)
         #set color mask min amd max value
@@ -85,10 +85,12 @@ class line_follow:
             # in normal mode,add mask to original image
             # res = cv2.bitwise_and(cv_image,cv_image,mask=mask)
             for i in range(-60,100,20):
-                point = np.nonzero(mask[mask.shape[0]/2 + i])             
+                temp_index = int(mask.shape[0]/2)
+                point = np.nonzero(mask[temp_index + i])             
                 if len(point[0]) > 10:
                     self.center_point = int(np.mean(point))
-                    cv2.circle(res, (self.center_point,hsv_image.shape[0]/2+i), 5, (0,0,255), 5)
+                    temp_val = int(hsv_image.shape[0]/2)
+                    cv2.circle(res, (self.center_point,temp_val+i), 5, (0,0,255), 5)
                     break
         if self.center_point:
             self.twist_calculate(hsv_image.shape[1]/2,self.center_point)
@@ -110,7 +112,7 @@ class line_follow:
             self.mask_pub.publish(img_msg)
             
         except CvBridgeError as e:
-            print e
+            print (e)
     def twist_calculate(self,width,center):
         center = float(center)
         self.twist = Twist()
@@ -140,5 +142,5 @@ if __name__ == '__main__':
         line_follow()
         rospy.spin()
     except KeyboardInterrupt:
-        print "Shutting down cv_bridge_test node."
+        print ("Shutting down cv_bridge_test node.")
         cv2.destroyAllWindows()
