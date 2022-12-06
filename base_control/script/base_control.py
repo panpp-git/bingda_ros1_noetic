@@ -184,7 +184,7 @@ class BaseControl:
         self.tf_broadcaster = tf.TransformBroadcaster()
         self.timer_odom = rospy.Timer(rospy.Duration(1.0/self.odom_freq),self.timerOdomCB)
         self.timer_battery = rospy.Timer(rospy.Duration(1.0/self.battery_freq),self.timerBatteryCB)  
-        self.timer_communication = rospy.Timer(rospy.Duration(1.0/500),self.timerCommunicationCB)
+        self.timer_communication = rospy.Timer(rospy.Duration(1.0/200),self.timerCommunicationCB)
 
         #inorder to compatibility old version firmware,imu topic is NOT pud in default
         if(self.pub_imu):
