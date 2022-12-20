@@ -28,4 +28,7 @@
   <group if="$(eval version == 'melodic')">
       <node pkg="cartographer_ros" type="cartographer_occupancy_grid_node" name="cartographer_occupancy_grid_node"/>
   </group>
+  <group if="$(eval version == 'noetic')">
+      <node pkg="cartographer_ros" type="cartographer_occupancy_grid_node" name="cartographer_occupancy_grid_node"/>
+  </group>
 </launch>
