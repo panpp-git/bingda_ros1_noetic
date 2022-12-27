@@ -64,8 +64,10 @@
     </collision>
   </link>
 
+  <!-- four drive wheel -->
+  <xacro:macro name="wheel" params="prefix *joint_origin *joint_axis">
   <link
-    name="$(arg robot_name)/left_front_wheel_link">
+    name="$(arg robot_name)/${prefix}_wheel_link">
     <inertial>
       <origin
         xyz="0 2.7728E-07 0.00017522"
@@ -74,8 +76,8 @@
         value="0.87209" />
       <inertia
         ixx="0.001446"
-        ixy="1.4364E-21"
-        ixz="1.0948E-19"
+        ixy="0"
+        ixz="0"
         iyy="0.001446"
         iyz="1.7804E-06"
         izz="0.0025711" />
@@ -86,7 +88,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://robot_description/meshes/left_front_wheel_link.STL" />
+          filename="package://robot_description/meshes/${prefix}_wheel_link.STL" />
       </geometry>
       <material
         name="">
@@ -100,185 +102,46 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://robot_description/meshes/left_front_wheel_link.STL" />
+          filename="package://robot_description/meshes/${prefix}_wheel_link.STL" />
       </geometry>
     </collision>
   </link>
   <joint
-    name="left_front_wheel_joint"
+    name="${prefix}_wheel_joint"
     type="continuous">
+    <xacro:insert_block name="joint_origin"/>
+    <xacro:insert_block name="joint_axis"/>
+    <parent
+      link="$(arg robot_name)/base_link" />
+    <child
+      link="$(arg robot_name)/${prefix}_wheel_link" />
+  </joint>
+  </xacro:macro>
+
+  <xacro:wheel prefix="left_front">
     <origin
       xyz="0.128 0.15065 -4.5101E-05"
       rpy="-1.5708 0 0" />
-    <parent
-      link="$(arg robot_name)/base_link" />
-    <child
-      link="$(arg robot_name)/left_front_wheel_link" />
-    <axis
-      xyz="0 0.0015825 1" />
-  </joint>
-
-  <link
-    name="$(arg robot_name)/left_rear_wheel_link">
-    <inertial>
-      <origin
-        xyz="0 2.7728E-07 0.00017522"
-        rpy="0 0 0" />
-      <mass
-        value="0.87209" />
-      <inertia
-        ixx="0.001446"
-        ixy="-7.557E-21"
-        ixz="1.7916E-19"
-        iyy="0.001446"
-        iyz="1.7804E-06"
-        izz="0.0025711" />
-    </inertial>
-    <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://robot_description/meshes/left_rear_wheel_link.STL" />
-      </geometry>
-      <material
-        name="">
-        <color
-          rgba="1 1 1 1" />
-      </material>
-    </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://robot_description/meshes/left_rear_wheel_link.STL" />
-      </geometry>
-    </collision>
-  </link>
-  <joint
-    name="left_rear_wheel_joint"
-    type="continuous">
+    <axis xyz="0 0.0015825 1" />
+  </xacro:wheel>
+  <xacro:wheel prefix="left_rear">
     <origin
       xyz="-0.128 0.15065 -4.5101E-05"
       rpy="-1.5708 0 0" />
-    <parent
-      link="$(arg robot_name)/base_link" />
-    <child
-      link="$(arg robot_name)/left_rear_wheel_link" />
-    <axis
-      xyz="0 0.0015825 1" />
-  </joint>
-
-  <link
-    name="$(arg robot_name)/right_front_wheel_link">
-    <inertial>
-      <origin
-        xyz="0 2.7728E-07 0.00017522"
-        rpy="0 0 0" />
-      <mass
-        value="0.87209" />
-      <inertia
-        ixx="0.001446"
-        ixy="-2.3505E-20"
-        ixz="-3.8253E-19"
-        iyy="0.001446"
-        iyz="1.7804E-06"
-        izz="0.0025711" />
-    </inertial>
-    <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://robot_description/meshes/right_front_wheel_link.STL" />
-      </geometry>
-      <material
-        name="">
-        <color
-          rgba="1 1 1 1" />
-      </material>
-    </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://robot_description/meshes/right_front_wheel_link.STL" />
-      </geometry>
-    </collision>
-  </link>
-  <joint
-    name="right_front_wheel_joint"
-    type="continuous">
+    <axis xyz="0 0.0015825 1" />
+  </xacro:wheel>
+  <xacro:wheel prefix="right_front">
     <origin
-      xyz="0.128 -0.150645596304385 -4.51005922697985E-05"
-      rpy="-1.5707963267949 0 3.14159265358979" />
-    <parent
-      link="$(arg robot_name)/base_link" />
-    <child
-      link="$(arg robot_name)/right_front_wheel_link" />
-    <axis
-      xyz="0 -0.00158247692175349 -0.999998747882612" />
-  </joint>
-
-  <link
-    name="$(arg robot_name)/right_rear_wheel_link">
-    <inertial>
-      <origin
-        xyz="0 2.7728E-07 0.00017522"
-        rpy="0 0 0" />
-      <mass
-        value="0.87209" />
-      <inertia
-        ixx="0.001446"
-        ixy="-1.0042E-21"
-        ixz="-3.7274E-19"
-        iyy="0.001446"
-        iyz="1.7804E-06"
-        izz="0.0025711" />
-    </inertial>
-    <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://robot_description/meshes/right_rear_wheel_link.STL" />
-      </geometry>
-      <material
-        name="">
-        <color
-          rgba="1 1 1 1" />
-      </material>
-    </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://robot_description/meshes/right_rear_wheel_link.STL" />
-      </geometry>
-    </collision>
-  </link>
-  <joint
-    name="right_rear_wheel_joint"
-    type="continuous">
+      xyz="0.128 -0.15065 -4.5101E-05"
+      rpy="-1.5708 0 3.1416" />
+    <axis xyz="0 -0.0015825 -1" />
+  </xacro:wheel>
+  <xacro:wheel prefix="right_rear">
     <origin
       xyz="-0.128 -0.15065 -4.5101E-05"
       rpy="-1.5708 0 3.1416" />
-    <parent
-      link="$(arg robot_name)/base_link" />
-    <child
-      link="$(arg robot_name)/right_rear_wheel_link" />
-    <axis
-      xyz="0 -0.0015825 -1" />
-  </joint>
+    <axis xyz="0 -0.0015825 -1" />
+  </xacro:wheel>
 
   <link
     name="$(arg robot_name)/imu">
@@ -297,73 +160,43 @@
       xyz="0 0 0" />
   </joint>
 
+  <!-- sonar1~4 -->
+  <xacro:macro name="sonar" params="suffix *joint_origin">
   <link
-    name="$(arg robot_name)/Sonar_1">
+    name="$(arg robot_name)/Sonar_${suffix}">
   </link>
   <joint
-    name="Sonar_1_joint"
+    name="Sonar_${suffix}_joint"
     type="fixed">
-    <origin
-      xyz="0.203 0 0.042895"
-      rpy="0 0 0" />
+      <xacro:insert_block name="joint_origin"/>
     <parent
       link="$(arg robot_name)/base_link" />
     <child
-      link="$(arg robot_name)/Sonar_1" />
+      link="$(arg robot_name)/Sonar_${suffix}" />
     <axis
       xyz="0 0 0" />
   </joint>
-
-  <link
-    name="$(arg robot_name)/Sonar_2">
-  </link>
-  <joint
-    name="Sonar_2_joint"
-    type="fixed">
+  </xacro:macro>
+  <xacro:sonar suffix="1">
+    <origin
+    xyz="0.203 0 0.042895"
+    rpy="0 0 0" />
+  </xacro:sonar>
+  <xacro:sonar suffix="2">
     <origin
       xyz="0 -0.113 0.074895"
       rpy="0 0 -1.5708" />
-    <parent
-      link="$(arg robot_name)/base_link" />
-    <child
-      link="$(arg robot_name)/Sonar_2" />
-    <axis
-      xyz="0 0 0" />
-  </joint>
-
-  <link
-    name="$(arg robot_name)/Sonar_3">
-  </link>
-  <joint
-    name="Sonar_3_joint"
-    type="fixed">
+  </xacro:sonar>
+  <xacro:sonar suffix="3">
     <origin
       xyz="-0.203 0 0.042895"
       rpy="0 0 3.1416" />
-    <parent
-      link="$(arg robot_name)/base_link" />
-    <child
-      link="$(arg robot_name)/Sonar_3" />
-    <axis
-      xyz="0 0 0" />
-  </joint>
-
-  <link
-    name="$(arg robot_name)/Sonar_4">
-  </link>
-  <joint
-    name="Sonar_4_joint"
-    type="fixed">
+  </xacro:sonar>
+  <xacro:sonar suffix="4">
     <origin
       xyz="0 0.113 0.074895"
       rpy="0 0 1.5708" />
-    <parent
-      link="$(arg robot_name)/base_link" />
-    <child
-      link="$(arg robot_name)/Sonar_4" />
-    <axis
-      xyz="0 0 0" />
-  </joint>
+  </xacro:sonar>
 
   <xacro:if value="${lidar_type == 'rplidar'}">
   <link
