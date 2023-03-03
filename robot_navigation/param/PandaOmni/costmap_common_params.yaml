@@ -26,14 +26,16 @@ static_layer:
 
 sonar_layer:
   enabled: true
-  obstacle_range: 0.5
-  raytrace_range: 0.75
-  inflation_radius: 0.05
-  track_unknown_space: false
-  combination_method: 1
-  topics: ['/sonar_1', '/sonar_2','/sonar_3', '/sonar_4']
+  phi: 1.2
+  no_readings_timeout: 0.0
+  clear_threshold: 0.2
+  mark_threshold: 0.85
+  inflate_cone: 1.0
+  clear_on_max_reading: true
+
+  topics: ['/sonar1', '/sonar2','/sonar3', '/sonar4']
   observation_sources: sonar_sensor1 sonar_sensor2 sonar_sensor3 sonar_sensor4
-  sonar_sensor1: {data_type: Range, topics: /sonar_1, marking: true, clearing: true}
-  sonar_sensor2: {data_type: Range, topics: /sonar_2, marking: true, clearing: true}
-  sonar_sensor3: {data_type: Range, topics: /sonar_3, marking: true, clearing: true}
-  sonar_sensor4: {data_type: Range, topics: /sonar_4, marking: true, clearing: true} # no_readings_timeout: 0.0
+  sonar_sensor1: {data_type: Range, topics: /sonar1, marking: true, clearing: true}
+  sonar_sensor2: {data_type: Range, topics: /sonar2, marking: true, clearing: true}
+  sonar_sensor3: {data_type: Range, topics: /sonar3, marking: true, clearing: true}
+  sonar_sensor4: {data_type: Range, topics: /sonar4, marking: true, clearing: true}

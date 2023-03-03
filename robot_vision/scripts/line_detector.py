@@ -85,16 +85,17 @@ class line_follow:
             # in normal mode,add mask to original image
             # res = cv2.bitwise_and(cv_image,cv_image,mask=mask)
             for i in range(-60,100,20):
-                temp_index = int(mask.shape[0]/2)
-                point = np.nonzero(mask[temp_index + i])             
+                point = np.nonzero(mask[int(mask.shape[0]/2 + i)])             
                 if len(point[0]) > 10:
                     self.center_point = int(np.mean(point))
-                    temp_val = int(hsv_image.shape[0]/2)
-                    cv2.circle(res, (self.center_point,temp_val+i), 5, (0,0,255), 5)
+                    cv2.circle(res, (self.center_point,int(hsv_image.shape[0]/2+i)), 5, (0,0,255), 5)
                     break
-        if self.center_point:
-            self.twist_calculate(hsv_image.shape[1]/2,self.center_point)
-        self.center_point = 0
+        try:
+            if self.center_point:
+                self.twist_calculate(hsv_image.shape[1]/2,self.center_point)
+            self.center_point = 0
+        except:
+            pass
 
 
         # show CV image in debug mode(need display device)

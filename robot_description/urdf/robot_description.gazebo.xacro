@@ -50,7 +50,7 @@
           </horizontal>
         </scan>
         <range>
-          <min>0.120</min>
+          <min>0.250</min>
           <max>12.0</max>
           <resolution>0.015</resolution>
         </range>
@@ -105,7 +105,7 @@
   </gazebo> 
 
   <xacro:macro name="sonar_plugin" params="suffix">
-    <gazebo reference="$(arg robot_name)/Sonar_${suffix}">
+    <gazebo reference="$(arg robot_name)/sonar${suffix}_link">
       <material>Gazebo/FlatBlack</material>
       <sensor type="ray" name="sonar${suffix}">
         <pose>0 0 0 0 0 0</pose>
@@ -126,12 +126,12 @@
             <resolution>0.1</resolution>
           </range>
         </ray>
-        <plugin name="sonar_${suffix}_plugin" filename="libgazebo_ros_range.so">
+        <plugin name="sonar${suffix}_plugin" filename="libgazebo_ros_range.so">
           <gaussianNoise>0.01</gaussianNoise>
           <fov>0.2</fov>
           <always_on>true</always_on>
-          <topicName>sonar_${suffix}</topicName>
-          <frameName>Sonar_${suffix}</frameName>
+          <topicName>sonar${suffix}</topicName>
+          <frameName>sonar${suffix}_link</frameName>
           <radiation>ultrasound</radiation>
         </plugin>
       </sensor>
@@ -144,12 +144,8 @@
 
   <gazebo>
     <plugin name="robot_controller" filename="libgazebo_ros_skid_steer_drive.so">
-      <odometrySource>world</odometrySource>
-      <publishOdomTF>true</publishOdomTF>
-      <legacyMode>false</legacyMode>
-      <rosDebugLevel>na</rosDebugLevel>
       <updateRate>100.0</updateRate>
-      <robotNamespace>/</robotNamespace>
+      <!-- <robotNamespace>/</robotNamespace> -->
       <leftFrontJoint>left_front_wheel_joint</leftFrontJoint>
       <rightFrontJoint>right_front_wheel_joint</rightFrontJoint>
       <leftRearJoint>left_rear_wheel_joint</leftRearJoint>
@@ -158,14 +154,20 @@
       <wheelDiameter>0.1524</wheelDiameter>
       <robotBaseFrame>$(arg robot_name)/base_footprint</robotBaseFrame>
       <torque>100</torque>
-      <topicName>cmd_vel</topicName>
       <broadcastTF>true</broadcastTF>
-      <publishTf>true</publishTf>
-      <publishWheelTF>true</publishWheelTF>
-      <publishWheelJointState>true</publishWheelJointState>
       <commandTopic>cmd_vel</commandTopic>
       <odometryTopic>$(arg robot_name)/odom</odometryTopic>
       <odometryFrame>$(arg robot_name)/odom</odometryFrame>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="gazebo_ros_joint_state_publisher"
+        filename="libgazebo_ros_joint_state_publisher.so">
+      <updateRate>100.0</updateRate>
+      <!-- <robotNamespace>/</robotNamespace> -->
+      <jointName>left_front_wheel_joint,right_front_wheel_joint,
+      left_rear_wheel_joint,right_rear_wheel_joint</jointName>
     </plugin>
   </gazebo>
 

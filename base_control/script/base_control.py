@@ -103,8 +103,11 @@ class BaseControl:
                 self.imu_freq = 100
 
         self.pub_sonar = bool(rospy.get_param('~pub_sonar',False))
+        if(self.pub_sonar == True):
+            self.sonarId_prefix = rospy.get_param('~sonar_id','sonar')
         self.sub_ackermann = bool(rospy.get_param('~sub_ackermann',False))
         self.filter_sonar = bool(rospy.get_param('~filter_sonar',True))
+        self.filter_sonar_rank = int(rospy.get_param('~filter_sonar_rank',5))
 
         #define param
         self.current_time = rospy.Time.now()
@@ -134,19 +137,16 @@ class BaseControl:
         self.Accel = [0,0,0]
         self.Quat = [0,0,0,0]
         self.Sonar = [0,0,0,0]
+        self.range_pub = []
+        self.sonarId = []
         self.movebase_firmware_version = [0,0,0]
         self.movebase_hardware_version = [0,0,0]
         self.movebase_type = ["NanoCar","NanoRobot","4WD_OMNI","4WD"]
         self.motor_type = ["25GA370","37GB520","TT48","37GB545-ChiHai","37GB545-Custom"]
         self.last_cmd_vel_time = rospy.Time.now()
         self.last_ackermann_cmd_time = rospy.Time.now()
-        self.sonar2_buffer = [1000,1000,1000,1000]
-        self.sonar2_buf_index = 0
-        self.sonar2_buf_sum = 4000
-        self.sonar4_buffer = [1000,1000,1000,1000]
-        self.sonar4_buf_index = 0
-        self.sonar4_buf_sum = 4000
         self.filter_sonar_feedback = False
+        self.sonar_filter_max_output = 45
         # Serial Communication
         try:
             self.serial = serial.Serial(self.device_port,self.baudrate,timeout=10)
@@ -172,14 +172,13 @@ class BaseControl:
         self.battery_pub = rospy.Publisher(self.battery_topic,BatteryState,queue_size=3)
         if self.pub_sonar:
             if sonar_num > 0:
-                self.timer_sonar = rospy.Timer(rospy.Duration(100.0/1000),self.timerSonarCB)
-                self.range_pub1 = rospy.Publisher('sonar_1',Range,queue_size=3)
-            if sonar_num > 1:    
-                self.range_pub2 = rospy.Publisher('sonar_2',Range,queue_size=3)
-            if sonar_num > 2:
-                self.range_pub3 = rospy.Publisher('sonar_3',Range,queue_size=3)
-            if sonar_num > 3:
-                self.range_pub4 = rospy.Publisher('sonar_4',Range,queue_size=3)
+                # self.setFIlterRank(self.filter_sonar_rank)
+                self.setFilterSonar(self.filter_sonar)
+                for i in range(0, sonar_num):
+                    self.range_topic_name = 'sonar'+str(i+1)
+                    self.range_pub.append(rospy.Publisher(self.range_topic_name,Range,queue_size=3))
+                    self.sonarId.append(self.sonarId_prefix+str(i+1)+'_link')
+                self.timer_sonar = rospy.Timer(rospy.Duration(50.0/1000),self.timerSonarCB)
 
         self.tf_broadcaster = tf.TransformBroadcaster()
         self.timer_odom = rospy.Timer(rospy.Duration(1.0/self.odom_freq),self.timerOdomCB)
@@ -197,7 +196,7 @@ class BaseControl:
         self.getSN()
         time.sleep(0.01)
         self.getInfo()
-        self.setFilterSonar(self.filter_sonar)
+
     #CRC-8 Calculate
     def crc_1byte(self,data):
         crc_1byte = 0
@@ -390,87 +389,22 @@ class BaseControl:
         self.serialIDLE_flag = 0
         msg = Range()
         msg.header.stamp = self.current_time
-        msg.field_of_view = 0.15 #about 15 degree
-        #if self.filter_sonar_feedback:
-        #    msg.max_range = 0.4
-        #else:
-        #    msg.max_range = 2.5
-        msg.max_range = 2.5
-        msg.min_range = 0.01
-        # Sonar 1
-        msg.header.frame_id = 'Sonar_1'
-        #if self.Sonar[0] == 0xff or self.Sonar[0] > 40:
-        if self.Sonar[0] == 0xff:
-            msg.range = float('inf') 
-        elif self.filter_sonar_feedback and self.Sonar[0] > 40:
-            msg.range = float('inf')
+        msg.field_of_view = 0.15 # unit: rad
+        if self.filter_sonar_feedback:
+           msg.max_range = self.sonar_filter_max_output / 100.0
         else:
-            msg.range = self.Sonar[0] / 100.0
-        self.range_pub1.publish(msg)
+           msg.max_range = 2.5
+        msg.min_range = 0.01
 
-        # Sonar 2
-        if sonar_num > 1:
-            #self.sonar2_buf_sum -= self.sonar2_buffer[self.sonar2_buf_index]
-            #if self.Sonar[1] == 0xff or self.Sonar[1] < 8:
-            #    self.sonar2_buffer[self.sonar2_buf_index] = 1000
-            #else:
-            #    self.sonar2_buffer[self.sonar2_buf_index] = self.Sonar[1]
-            #self.sonar2_buf_sum += self.sonar2_buffer[self.sonar2_buf_index]
-            #equator = self.sonar2_buf_sum / 4
-            #self.sonar2_buf_index += 1
-            #if self.sonar2_buf_index > 3:
-            #    self.sonar2_buf_index = 0
-            #if equator > 40 or equator < 8:
-            #if self.Sonar[1] == 0xff or self.Sonar[1] > 40:
-            if self.Sonar[1] == 0xff:
+        for i in range(0,sonar_num):
+            msg.header.frame_id = self.sonarId[i]
+            if self.Sonar[i] == 0xff:
                 msg.range = float('inf') 
-            elif self.filter_sonar_feedback and self.Sonar[1] > 40:
-                msg.range = float('inf')           
-            else:
-                msg.range = self.Sonar[1] / 100.0
-                #msg.range = equator / 100.0
-            msg.header.frame_id = 'Sonar_2'
-            self.range_pub2.publish(msg)
-            #if msg.range > 0.08 and msg.range < 0.4:
-            #    print(msg.range)
-                #print(self.sonar2_buffer[0], self.sonar2_buffer[1], self.sonar2_buffer[2],equator)
-            #rospy.loginfo("sonar timer");
-            
-        if sonar_num > 2:   
-        # Sonar 3
-            msg.header.frame_id = 'Sonar_3'
-            if self.Sonar[2] == 0xff:
-                msg.range = float('inf') 
-            elif self.filter_sonar_feedback and self.Sonar[2] > 40:
+            elif self.filter_sonar_feedback and self.Sonar[i] > self.sonar_filter_max_output:
                 msg.range = float('inf')
             else:
-                msg.range = self.Sonar[2] / 100.0
-            self.range_pub3.publish(msg)
-
-
-        if sonar_num > 3:   
-        # Sonar 4
-            #self.sonar4_buf_sum -= self.sonar4_buffer[self.sonar4_buf_index]
-            #if self.Sonar[3] == 0xff or self.Sonar[3] < 8:
-            #    self.sonar4_buffer[self.sonar4_buf_index] = 1000
-            #else:
-            #    self.sonar4_buffer[self.sonar4_buf_index] = self.Sonar[3]
-            #self.sonar4_buf_sum += self.sonar4_buffer[self.sonar4_buf_index]
-            #equator = self.sonar4_buf_sum / 4
-            #self.sonar4_buf_index += 1
-            #if self.sonar4_buf_index > 3:
-            #    self.sonar4_buf_index = 0
-            #if equator > 40 or equator < 8:
-            #if self.Sonar[3] == 0xff or self.Sonar[3] > 40:
-            if self.Sonar[3] == 0xff:
-                msg.range = float('inf') 
-            elif self.filter_sonar_feedback and self.Sonar[3] > 40:
-                msg.range = float('inf')
-            else:
-                msg.range = self.Sonar[3] / 100.0
-                #msg.range = equator / 100.0
-            msg.header.frame_id = 'Sonar_4'
-            self.range_pub4.publish(msg)
+                msg.range = self.Sonar[i] / 100.0
+            self.range_pub[i].publish(msg)
 
     #IMU Timer callback function to get raw imu info
     def timerIMUCB(self,event):
@@ -520,6 +454,23 @@ class BaseControl:
         except:
             rospy.logerr("Switch Sonar Filter Command Send Failed")
         self.serialIDLE_flag = 0
+
+    def setFIlterRank(self,data):
+        outputdata = [0x5a, 0x07, 0x01, 0x25, 0x00, 0x00, 0x00]
+        outputdata[4] = data & 0xff
+        crc_8 = self.crc_byte(outputdata,len(outputdata)-1)
+        outputdata[-1] = crc_8
+        while(self.serialIDLE_flag):
+            time.sleep(0.01)
+        self.serialIDLE_flag = 3
+        try:
+            while self.serial.out_waiting:
+                pass
+            self.serial.write(outputdata)
+        except:
+            rospy.logerr("Set sonar filter rank Command Send Failed")
+        self.serialIDLE_flag = 0
+
     #Communication Timer callback to handle receive data
     #depend on communication protocol
     def timerCommunicationCB(self,event):
@@ -629,6 +580,12 @@ class BaseControl:
                                 rospy.loginfo("switch on filter sonar mechanism")
                             else:
                                 rospy.loginfo("switch off filter sonar mechanism")
+                        elif(databuf[3] == 0x26):
+                            # self.sonar_filter_max_output = math.floor(databuf[4] / 10.0) * 10
+                            self.sonar_filter_max_output = databuf[4]-5
+                            kf_string = "the max output of sonar filter is %.01f"\
+                                %(databuf[4]/100.0)
+                            rospy.loginfo(kf_string)
                         else:
                             pass
                 else:

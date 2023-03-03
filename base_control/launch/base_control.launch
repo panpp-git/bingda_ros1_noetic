@@ -20,9 +20,13 @@
     <arg name="sub_ackermann"       default="False" />
     <arg name="pub_sonar"       default="False" />
     <arg name="filter_sonar"       default="True" />
+    <!-- <arg name="filter_sonar_rank"   default="5" /> -->
     <!-- base control node -->
 
-    <include file="$(find robot_description)/launch/display_frames.launch" />
+    <!-- display robot tf -->
+    <include file="$(find robot_description)/launch/display_frames.launch">
+        <arg name="robot_name" value="$(arg robot_name)"/>
+    </include>
 
     <!--ros namespace name can NOT be empty,so need evaluate use multi robot or not-->
     <group if="$(eval robot_name == '')">
@@ -44,10 +48,12 @@
             <param name="pub_imu" value="$(arg pub_imu)"/> <!-- pub imu topic or not -->
             <param name="pub_sonar" value="$(arg pub_sonar)"/> <!-- pub sonar topic or not -->
             
-	    <param name="sub_ackermann" value="$(arg sub_ackermann)"/> <!-- sub ackermann topic or not -->
+	        <param name="sub_ackermann" value="$(arg sub_ackermann)"/> <!-- sub ackermann topic or not -->
             <param name="filter_sonar" value="$(arg filter_sonar)"/> <!-- filter sonar data or not -->
+            <!-- filter rank: 1~10 -->
+            <!-- <param name="filter_sonar_rank" value="$(arg filter_sonar_rank)"/>  -->
         </node>
-    </group>-->
+    </group>
 
     <group unless="$(eval robot_name == '')">
         <group ns="$(arg robot_name)">
@@ -58,6 +64,7 @@
                 <param name="base_id"    value="$(arg robot_name)/$(arg base_frame)"/> <!-- base_link name -->
                 <param name="odom_id"    value="$(arg robot_name)/$(arg odom_frame)"/>      <!-- odom link name -->
                 <param name="imu_id"    value="$(arg robot_name)/$(arg imu_frame)"/>      <!-- imu link name -->
+                <param name="sonar_id"    value="$(arg robot_name)/sonar"/>      <!-- imu link name -->
 
                 <param name="odom_topic" value="$(arg odom_topic)"/> <!-- topic name -->
                 <param name="imu_topic" value="$(arg imu_topic)"/> <!-- topic name -->
@@ -68,8 +75,10 @@
 
                 <param name="pub_imu" value="$(arg pub_imu)"/> <!-- pub imu topic or not -->
                 <param name="pub_sonar" value="$(arg pub_sonar)"/> <!-- pub sonar topic or not -->
-		<param name="sub_ackermann" value="$(arg sub_ackermann)"/> <!-- sub ackermann topic or not -->
-	       	<param name="filter_sonar" value="$(arg filter_sonar)"/> <!-- filter sonar data or not -->
+		        <param name="sub_ackermann" value="$(arg sub_ackermann)"/> <!-- sub ackermann topic or not -->
+	       	    <param name="filter_sonar" value="$(arg filter_sonar)"/> <!-- filter sonar data or not -->
+                <!-- filter rank: 1~10 -->
+                <!-- <param name="filter_sonar_rank" value="$(arg filter_sonar_rank)"/> -->
             </node>
         </group>
     </group>

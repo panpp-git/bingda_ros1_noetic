@@ -4,8 +4,10 @@
      For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
 <robot name="robot_description" xmlns:xacro="http://ros.org/wiki/xacro">
 
-  <xacro:property name="lidar_type" default="$(env LIDAR_TYPE)"/>
-
+  <xacro:property name="lidar_type" value="$(env LIDAR_TYPE)"/>
+  <xacro:property name="indoor_lidar" value="${['rplidar', 'sclidar']}"/>
+  <xacro:property name="outdoor_lidar" value="${['nvilidar', 'vp300', 'vp350']}"/>
+  
   <link
     name="base_footprint">
   </link>
@@ -162,16 +164,16 @@
   <!-- sonar1~4 -->
   <xacro:macro name="sonar" params="suffix *joint_origin">
     <link
-      name="Sonar_${suffix}">
+      name="sonar${suffix}_link">
     </link>
     <joint
-      name="Sonar_${suffix}_joint"
+      name="sonar${suffix}_joint"
       type="fixed">
       <xacro:insert_block name="joint_origin"/>
       <parent
         link="base_link" />
       <child
-        link="Sonar_${suffix}" />
+        link="sonar${suffix}_link" />
       <axis
         xyz="0 0 0" />
     </joint>
@@ -197,7 +199,7 @@
       rpy="0 0 1.5708" />
   </xacro:sonar>
 
-  <xacro:if value="${lidar_type == 'rplidar'}">
+  <xacro:if value="${lidar_type in indoor_lidar}">
   <link
     name="base_laser_link">
     <inertial>
@@ -253,7 +255,7 @@
   </joint>
   </xacro:if>
 
-  <xacro:if value="${lidar_type == 'nvilidar'}">
+  <xacro:if value="${lidar_type in outdoor_lidar}">
   <link
     name="base_laser_link">
     <inertial>

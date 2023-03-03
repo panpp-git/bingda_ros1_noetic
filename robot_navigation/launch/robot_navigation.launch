@@ -5,7 +5,7 @@
   <arg name="planner"  default="teb" doc="opt: dwa, teb"/> 
   <arg name="open_rviz" default="false"/>
   <arg name="use_dijkstra" default= "true"/> 
-  <arg name="pub_sonar" default="true"/>
+  <arg name="pub_sonar" default="false"/>
   <arg name="filter_sonar" default="true"/>
 
   <group if="$(arg simulation)">

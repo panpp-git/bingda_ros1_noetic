@@ -5,8 +5,10 @@
 <robot name="robot_description" xmlns:xacro="http://ros.org/wiki/xacro">
 
   <xacro:arg name="robot_name" default=""/>
-  <xacro:property name="lidar_type" default="$(env LIDAR_TYPE)"/>
-
+  <xacro:property name="lidar_type" value="$(env LIDAR_TYPE)"/>
+  <xacro:property name="indoor_lidar" value="${['rplidar', 'sclidar']}"/>
+  <xacro:property name="outdoor_lidar" value="${['nvilidar', 'vp300', 'vp350']}"/>
+  
   <xacro:include filename="$(find robot_description)/urdf/robot_description.gazebo.xacro" />
 
   <link name="$(arg robot_name)/base_footprint"></link>
@@ -163,16 +165,16 @@
   <!-- sonar1~4 -->
   <xacro:macro name="sonar" params="suffix *joint_origin">
   <link
-    name="$(arg robot_name)/Sonar_${suffix}">
+    name="$(arg robot_name)/sonar${suffix}_link">
   </link>
   <joint
-    name="Sonar_${suffix}_joint"
+    name="sonar${suffix}_joint"
     type="fixed">
       <xacro:insert_block name="joint_origin"/>
     <parent
       link="$(arg robot_name)/base_link" />
     <child
-      link="$(arg robot_name)/Sonar_${suffix}" />
+      link="$(arg robot_name)/sonar${suffix}_link" />
     <axis
       xyz="0 0 0" />
   </joint>
@@ -198,7 +200,7 @@
       rpy="0 0 1.5708" />
   </xacro:sonar>
 
-  <xacro:if value="${lidar_type == 'rplidar'}">
+  <xacro:if value="${lidar_type in indoor_lidar}">
   <link
     name="$(arg robot_name)/base_laser_link">
     <inertial>
@@ -254,7 +256,7 @@
   </joint>
   </xacro:if>
 
-  <xacro:if value="${lidar_type == 'nvilidar'}">
+  <xacro:if value="${lidar_type in outdoor_lidar}">
   <link
     name="$(arg robot_name)/base_laser_link">
     <inertial>
