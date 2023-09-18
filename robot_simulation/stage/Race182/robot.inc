@@ -17,12 +17,12 @@ define robot position
 
   odom_error [0.03 0.03 999999 999999 999999 0.01]
 
-  size [ 0.3 0.26 0.40 ]
+  size [ 0.2 0.2 0.40 ]
   origin [ 0.0 0.0 0.0 0.0 ]
   gui_nose 1
-  drive "omni"
+  drive "diff"
   color "red"
   
   # spawn sensors
-  laser(pose [ 0.01 0.0 -0.15 0.0 ])
+  laser(pose [ 0.0515 0.0 -0.11 0.0 ])
 )

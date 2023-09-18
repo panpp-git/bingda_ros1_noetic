@@ -40,11 +40,11 @@
     </group>
     <!--Pub camera tf info-->
     <group if="$(arg camera_tf)">
-        <group if="$(eval base_type == 'Crab')">
+        <group if="$(eval base_type == 'Race182')">
             <node pkg="tf" type="static_transform_publisher" name="base_footprint_to_camera"
-                args="0.1 0.0 0.25 0.0 0.0 0.0 $(arg base_id) $(arg camera_id) 20">
+                args="0.180 0.023 0.168 0 0.0 0.0 $(arg base_id) $(arg camera_id) 20">
             </node>
-        </group>                        
+        </group>                       
     </group> 
   </group>
 
@@ -77,11 +77,11 @@
         </group>
         <!--Pub camera tf info-->
         <group if="$(arg camera_tf)">
-            <group if="$(eval base_type == 'Crab')">
+            <group if="$(eval base_type == 'Race182')">
                 <node pkg="tf" type="static_transform_publisher" name="base_footprint_to_camera"
-                    args="0.1 0.0 0.25 0.0 0.0 0.0 $(arg base_id) $(arg camera_id) 20">
+                    args="0.180 0.023 0.168 0 0.0 0.0 $(arg base_id) $(arg camera_id) 20">
                 </node>
-            </group>
+            </group>  
         </group> 
     </group>
   </group>

@@ -8,10 +8,10 @@
 
     <include file="$(find robot_vslam)/launch/camera/$(arg camera_type).launch"/>
             
-    <group if="$(eval base_type == 'Crab')">
+    <group if="$(eval base_type == 'Race182')">
         <node pkg="tf" type="static_transform_publisher" name="base_footprint_to_camera"
-            args="0.140 0.0 0.093 0 0.0 0.0 $(arg base_frame) $(arg camera_frame) 20">
+            args="0.180 0.0 0.168 0 0.0 0.0 $(arg base_frame) $(arg camera_frame) 20">
         </node>
-    </group>
+    </group>     
 
 </launch>

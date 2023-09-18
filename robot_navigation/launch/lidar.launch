@@ -11,15 +11,15 @@
     </include>
   
 
-    <group if="$(eval base_type == 'Crab')">
+    <group if="$(eval base_type == 'Race182')">
         <group if="$(eval lidar_type == 'vp350')">
             <node pkg="tf" type="static_transform_publisher" name="base_footprint_to_laser"
-                args="0.0466 0.0 0.26 0.0 0.0 0.0 $(arg base_frame) $(arg lidar_frame) 20">
+                 args="0.1 0.0 0.192 0.0 0.0 0.0 $(arg base_frame) $(arg lidar_frame) 20">
             </node>
         </group>
         <group unless="$(eval lidar_type == 'vp350')">
             <node pkg="tf" type="static_transform_publisher" name="base_footprint_to_laser"
-                args="0.0466 0.0 0.26 3.14159265 0.0 0.0 $(arg base_frame) $(arg lidar_frame) 20">
+                 args="0.1 0.0 0.192 3.14159265 0.0 0.0 $(arg base_frame) $(arg lidar_frame) 20">
             </node>
         </group>
     </group>
