@@ -20,6 +20,9 @@
     <arg name="sub_ackermann"       default="False" />
     <arg name="pub_sonar"       default="False" />
     <arg name="filter_sonar"       default="True" />
+    <arg name="using_cpp"       default="False" />
+    <arg name="execute_type" value="base_control" if="$(arg using_cpp)" />
+    <arg name="execute_type" value="base_control.py" unless="$(arg using_cpp)"/>
     <!-- <arg name="filter_sonar_rank"   default="5" /> -->
     <!-- base control node -->
 
@@ -30,7 +33,7 @@
 
     <!--ros namespace name can NOT be empty,so need evaluate use multi robot or not-->
     <group if="$(eval robot_name == '')">
-        <node name="base_control"   pkg="base_control"  type="base_control.py" output="screen">
+        <node name="base_control"   pkg="base_control"  type="$(arg execute_type)" output="screen">
             <param name="baudrate"   value="115200"/>  
             <param name="port"  value='/dev/move_base'/>
 

@@ -147,6 +147,7 @@ class BaseControl:
         self.last_ackermann_cmd_time = rospy.Time.now()
         self.filter_sonar_feedback = False
         self.sonar_filter_max_output = 45
+        
         # Serial Communication
         try:
             self.serial = serial.Serial(self.device_port,self.baudrate,timeout=10)

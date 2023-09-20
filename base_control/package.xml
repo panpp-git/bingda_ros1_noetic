@@ -39,15 +39,25 @@
   <!--   <run_depend>message_runtime</run_depend> -->
   <!-- Use test_depend for packages you need only for testing: -->
   <!--   <test_depend>gtest</test_depend> -->
-  
+  <build_depend>roscpp</build_depend>
+  <build_depend>serial</build_depend>
+  <build_depend>tf2</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>nav_msgs</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>tf2_ros</build_depend>
+
   <run_depend>rospy</run_depend> 
   <run_depend>tf</run_depend> 
   <run_depend>geometry_msgs</run_depend> 
   <run_depend>nav_msgs</run_depend> 
   <run_depend>sensor_msgs</run_depend> 
   <run_depend>ackermann_msgs</run_depend> 
-  <run_depend>teleop_twist_keyboard</run_depend> 
-  
+  <run_depend>teleop_twist_keyboard</run_depend>
+  <run_depend>roscpp</run_depend> 
+  <run_depend>serial</run_depend>
+  <run_depend>tf2_ros</run_depend>
+  <run_depend>tf2</run_depend>
 
   <buildtool_depend>catkin</buildtool_depend>
 
