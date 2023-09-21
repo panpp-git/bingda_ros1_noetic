@@ -1,13 +1,17 @@
 <?xml version="1.0"?>
 <robot name="robot_description" xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:arg name="laser_visual" default="false"/>
-  <xacro:arg name="sonar_visual" default="true"/>
+  <xacro:arg name="sonar_visual" default="false"/>
   <xacro:arg name="imu_visual"   default="false"/>
-  <xacro:arg name="robot_name" default=""/>
+  <xacro:arg name="camera_visual"   default="false"/>
   <xacro:arg name="sonar_min_angle" default="-0.05"/>
   <xacro:arg name="sonar_max_angle" default="0.05"/>
+  <xacro:arg name="robot_name" default=""/>
+  <xacro:property name="camera_on" value="$(arg camera_on)" />
+  <xacro:property name="lidar_on" value="$(arg lidar_on)" />
 
-  <gazebo reference="$(arg robot_name)/base_link">
+
+  <gazebo reference="base_link">
     <mu1>0.1</mu1>
     <mu2>0.1</mu2>
     <kp>500000.0</kp>
@@ -18,7 +22,7 @@
   </gazebo>
 
   <xacro:macro name="wheel_property" params="prefix">
-    <gazebo reference="$(arg robot_name)/${prefix}_wheel_link">
+    <gazebo reference="${prefix}_wheel_link">
       <mu1>10000000</mu1>
       <mu2>10000000</mu2>
       <kp>10000000</kp>
@@ -34,40 +38,42 @@
   <xacro:wheel_property prefix="left_rear"/>
   <xacro:wheel_property prefix="right_rear"/>
 
-  <gazebo reference="$(arg robot_name)/base_laser_link">
-    <material>Gazebo/FlatBlack</material>
-    <sensor type="ray" name="lidar_sensor">
-      <pose>0 0 0 0 0 0</pose>
-      <visualize>$(arg laser_visual)</visualize>
-      <update_rate>7</update_rate>
-      <ray>
-        <scan>
-          <horizontal>
-            <samples>720</samples>
-            <resolution>0.5</resolution>
-            <min_angle>0.0</min_angle>     
-            <max_angle>6.28319</max_angle>   
-          </horizontal>
-        </scan>
-        <range>
-          <min>0.250</min>
-          <max>12.0</max>
-          <resolution>0.015</resolution>
-        </range>
-        <noise>
-          <type>gaussian</type>
-          <mean>0.0</mean>
-          <stddev>0.01</stddev>
-        </noise>
-      </ray>
-      <plugin name="gazebo_ros_rplidar_controller" filename="libgazebo_ros_laser.so">
-        <topicName>scan</topicName>
-        <frameName>base_laser_link</frameName>
-      </plugin>
-    </sensor>
-  </gazebo>
+  <xacro:if value="${lidar_on}">
+    <gazebo reference="base_laser_link">
+      <material>Gazebo/FlatBlack</material>
+      <sensor type="ray" name="lidar_sensor">
+        <pose>0 0 0 0 0 0</pose>
+        <visualize>$(arg laser_visual)</visualize>
+        <update_rate>7</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>720</samples>
+              <resolution>0.5</resolution>
+              <min_angle>0.0</min_angle>     
+              <max_angle>6.28319</max_angle>   
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.250</min>
+            <max>12.0</max>
+            <resolution>0.015</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </ray>
+        <plugin name="gazebo_ros_rplidar_controller" filename="libgazebo_ros_laser.so">
+          <topicName>scan</topicName>
+          <frameName>$(arg robot_name)/base_laser_link</frameName>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:if>
 
-  <gazebo reference="$(arg robot_name)/imu">
+  <gazebo reference="imu">
     <sensor type="imu" name="imu">
       <always_on>true</always_on>
       <visualize>$(arg imu_visual)</visualize>
@@ -78,8 +84,8 @@
    <gazebo>
     <plugin name="imu_plugin" filename="libgazebo_ros_imu.so">
       <alwaysOn>true</alwaysOn>
-      <bodyName>$(arg robot_name)/imu</bodyName>  
-      <frameName>imu</frameName>
+      <bodyName>imu</bodyName>  
+      <frameName>$(arg robot_name)/imu</frameName>
       <topicName>imu</topicName>
       <serviceName>imu_service</serviceName>
       <gaussianNoise>0.0</gaussianNoise>
@@ -105,7 +111,7 @@
   </gazebo> 
 
   <xacro:macro name="sonar_plugin" params="suffix">
-    <gazebo reference="$(arg robot_name)/sonar${suffix}_link">
+    <gazebo reference="sonar${suffix}_link">
       <material>Gazebo/FlatBlack</material>
       <sensor type="ray" name="sonar${suffix}">
         <pose>0 0 0 0 0 0</pose>
@@ -131,7 +137,7 @@
           <fov>0.2</fov>
           <always_on>true</always_on>
           <topicName>sonar${suffix}</topicName>
-          <frameName>sonar${suffix}_link</frameName>
+          <frameName>$(arg robot_name)/sonar${suffix}_link</frameName>
           <radiation>ultrasound</radiation>
         </plugin>
       </sensor>
@@ -141,6 +147,85 @@
   <xacro:sonar_plugin suffix="2"/>
   <xacro:sonar_plugin suffix="3"/>
   <xacro:sonar_plugin suffix="4"/>
+
+  <xacro:if value="${camera_type == 'csi72' and camera_on}">
+    <gazebo reference="base_camera_link">
+      <sensor type="camera" name="csi Camera">
+        <visualize>$(arg camera_visual)</visualize>
+        <camera>
+            <horizontal_fov>1.085595</horizontal_fov>
+            <image>
+                <width>640</width>
+                <height>480</height>
+                <format>R8G8B8</format>
+            </image>
+            <clip>
+                <near>0.03</near>
+                <far>100</far>
+            </clip>
+        </camera>
+        <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+          <alwaysOn>true</alwaysOn>
+          <updateRate>30.0</updateRate>
+          <cameraName>/</cameraName>
+          <frameName>$(arg robot_name)/base_camera_link</frameName>
+          <imageTopicName>image_raw</imageTopicName>
+          <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+          <hackBaseline>0.07</hackBaseline>
+          <distortionK1>0.0</distortionK1>
+          <distortionK2>0.0</distortionK2>
+          <distortionK3>0.0</distortionK3>
+          <distortionT1>0.0</distortionT1>
+          <distortionT2>0.0</distortionT2>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:if>
+
+  <xacro:if value="${camera_type == 'astras' and camera_on}">
+    <gazebo reference="camera_link">
+      <sensor name="astras" type="depth">
+        <visualize>$(arg camera_visual)</visualize>
+        <update_rate>20</update_rate>
+        <camera>
+          <horizontal_fov>1.047198</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>3</far>
+          </clip>
+        </camera>
+        <plugin name="camera_controller" filename="libgazebo_ros_openni_kinect.so">
+          <baseline>0.2</baseline>
+          <alwaysOn>true</alwaysOn>
+          <updateRate>0</updateRate>
+          <cameraName>camera</cameraName>
+          <imageTopicName>rgb/image_rect_color</imageTopicName>
+          <cameraInfoTopicName>rgb/camera_info</cameraInfoTopicName>
+          <depthImageTopicName>depth/image_raw</depthImageTopicName>
+          <depthImageInfoTopicName>depth/camera_info</depthImageInfoTopicName>
+          <pointCloudTopicName>depth/points</pointCloudTopicName>
+          <frameName>$(arg robot_name)/adjust_camera_link</frameName>
+          <pointCloudCutoff>1</pointCloudCutoff>
+          <pointCloudCutoffMax>3.0</pointCloudCutoffMax>
+          <distortionK1>0.00000001</distortionK1>
+          <distortionK2>0.00000001</distortionK2>
+          <distortionK3>0.00000001</distortionK3>
+          <distortionT1>0.00000001</distortionT1>
+          <distortionT2>0.00000001</distortionT2>
+          <CxPrime>0</CxPrime>
+          <Cx>0</Cx>
+          <Cy>0</Cy>
+          <focalLength>0</focalLength>
+          <hackBaseline>0</hackBaseline>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:if>
 
   <gazebo>
     <plugin name="robot_controller" filename="libgazebo_ros_skid_steer_drive.so">
@@ -156,7 +241,7 @@
       <torque>100</torque>
       <broadcastTF>true</broadcastTF>
       <commandTopic>cmd_vel</commandTopic>
-      <odometryTopic>$(arg robot_name)/odom</odometryTopic>
+      <odometryTopic>odom</odometryTopic>
       <odometryFrame>$(arg robot_name)/odom</odometryFrame>
     </plugin>
   </gazebo>

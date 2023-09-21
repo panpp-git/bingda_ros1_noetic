@@ -74,7 +74,7 @@
                 <param name="battery_topic" value="$(arg battery_topic)"/> <!-- topic name -->
 
                 <param name="cmd_vel_topic" value="$(arg cmd_vel_topic)"/> 
-                <param name="ackermann_cmd_topic" value="$(arg robot_name)$(arg ackermann_cmd_topic)"/> <!-- topic name -->
+                <param name="ackermann_cmd_topic" value="$(arg ackermann_cmd_topic)"/> <!-- topic name -->
 
                 <param name="pub_imu" value="$(arg pub_imu)"/> <!-- pub imu topic or not -->
                 <param name="pub_sonar" value="$(arg pub_sonar)"/> <!-- pub sonar topic or not -->

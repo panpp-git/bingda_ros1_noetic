@@ -2,7 +2,7 @@
     <include file="$(find robot_description)/launch/simulation.launch"/>
 
     <include file="$(find robot_navigation)/launch/navigation_stack.launch">
-        <arg name="simulation" value= "false"/> 
+        <arg name="simulation" value= "true"/> 
         <arg name="planner"  value="teb"/> 
     </include>
 
