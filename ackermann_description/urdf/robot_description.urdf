@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="gecko" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:property name="camera_type" value="$(env CAMERA_TYPE)" />
+  <xacro:property name="lidar_type" value="$(env LIDAR_TYPE)" />
+
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <origin
+      xyz="0 0 0.078"
+      rpy="0 0 0" />
+    <parent
+      link="base_footprint" />
+    <child
+      link="base_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin
+        xyz="0.443555051376827 0.00101669565754524 0.0205522346174584"
+        rpy="0 0 0" />
+      <mass
+        value="2.83244139912881" />
+      <inertia
+        ixx="0.0211712084334241"
+        ixy="-6.88640991641553E-05"
+        ixz="-0.000207983336736461"
+        iyy="0.0144420906809767"
+        iyz="-1.58923562221424E-05"
+        izz="0.0345164331154023" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ackermann_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.517647058823529 0.725490196078431 0.713725490196078 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ackermann_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- define hinge -->
+  <xacro:macro name="hinge" params="prefix *joint_origin *joint_axis *joint_limit">
+    <link name="${prefix}_hinge_link">
+      <inertial>
+        <origin
+          xyz="-3.7798380777665E-05 0.00714440456688598 6.93889390390723E-18"
+          rpy="0 0 0" />
+        <mass
+          value="0.0862628534939862" />
+        <inertia
+          ixx="3.13687831648928E-05"
+          ixy="-1.55112908465944E-20"
+          ixz="-1.71617490480591E-18"
+          iyy="2.20282593628477E-05"
+          iyz="1.00484934761196E-20"
+          izz="1.95287850413187E-05" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://ackermann_description/meshes/${prefix}_hinge_link.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="0.647058823529412 0.619607843137255 0.588235294117647 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://ackermann_description/meshes/${prefix}_hinge_link.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}_hinge_joint" type="revolute">
+      <xacro:insert_block name="joint_origin"/>
+      <parent
+        link="base_link" />
+      <child
+        link="${prefix}_hinge_link" />
+      <xacro:insert_block name="joint_axis"/>
+      <xacro:insert_block name="joint_limit"/>
+    </joint>
+  </xacro:macro>
+  <!-- instantiate left and right hinge -->
+  <xacro:hinge prefix="left">
+    <origin
+      xyz="0.56 0.143 0"
+      rpy="0 0 -0.007319" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.55"
+      upper="0.6"
+      effort="10"
+      velocity="10" />
+  </xacro:hinge>
+  <xacro:hinge prefix="right">
+    <origin
+      xyz="0.56 -0.143 0"
+      rpy="0 0 -0.0073408" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.6"
+      upper="0.55"
+      effort="10"
+      velocity="10" />
+  </xacro:hinge>
+
+  <!-- define front wheel -->
+  <xacro:macro name="front_wheel" params="prefix *joint_origin *joint_axis">
+  <link name="${prefix}_front_wheel_link">
+    <inertial>
+      <origin
+        xyz="0 1.04083408558608E-17 1.38777878078145E-16"
+        rpy="0 0 0" />
+      <mass
+        value="0.806080683986977" />
+      <inertia
+        ixx="0.00136972292084433"
+        ixy="-2.46519032881566E-32"
+        ixz="-3.04931861011548E-20"
+        iyy="0.00136972292084433"
+        iyz="2.37836240191912E-21"
+        izz="0.00244916397070642" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ackermann_description/meshes/${prefix}_front_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0.568627450980392 0.341176470588235 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://ackermann_description/meshes/${prefix}_front_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="${prefix}_front_wheel_joint" type="continuous">
+    <xacro:insert_block name="joint_origin"/>
+    <parent
+      link="${prefix}_hinge_link" />
+    <child
+      link="${prefix}_front_wheel_link" />
+    <xacro:insert_block name="joint_axis"/>
+  </joint>
+  </xacro:macro>
+  <!-- instantiate left front wheel and right front wheel -->
+  <xacro:front_wheel prefix="left">
+    <origin
+      xyz="0 0.0572 0"
+      rpy="-1.5708 0 0" />
+    <axis
+      xyz="0 0 1" />
+  </xacro:front_wheel>
+  <xacro:front_wheel prefix="right">
+    <origin
+      xyz="0 -0.0572 0"
+      rpy="-1.5708 0 0" />
+    <axis
+      xyz="0 0 1" />
+  </xacro:front_wheel>
+
+  <!-- define rear wheel -->
+  <xacro:macro name="rear_wheel" params="prefix *joint_origin *joint_axis">
+    <link name="${prefix}_rear_wheel_link">
+      <inertial>
+        <origin
+          xyz="2.77555756156289E-17 0 0.000160090132821256"
+          rpy="0 0 0" />
+        <mass
+          value="0.871141000170613" />
+        <inertia
+          ixx="0.00149763127058401"
+          ixy="-2.84965661984065E-33"
+          ixz="-3.26602764740152E-20"
+          iyy="0.00149763127058401"
+          iyz="-3.44434458192424E-21"
+          izz="0.00266495470552825" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://ackermann_description/meshes/${prefix}_rear_wheel_link.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="1 1 1 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://ackermann_description/meshes/${prefix}_rear_wheel_link.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}_rear_wheel_joint" type="continuous">
+      <xacro:insert_block name="joint_origin"/>
+      <parent
+        link="base_link" />
+      <child
+        link="${prefix}_rear_wheel_link" />
+      <xacro:insert_block name="joint_axis"/>
+    </joint>
+  </xacro:macro>
+  <!-- instantiate left rear wheel and right rear wheel -->
+  <xacro:rear_wheel prefix="left">
+    <origin
+      xyz="0 0.2 0"
+      rpy="-1.5708 0 0" />
+    <axis
+      xyz="0 0 1" />
+  </xacro:rear_wheel>
+  <xacro:rear_wheel prefix="right">
+    <origin
+      xyz="0 -0.2 0"
+      rpy="-1.5708 0 0" />
+    <axis
+      xyz="0 0 1" />
+  </xacro:rear_wheel>
+
+  <!-- imu -->
+  <link name="imu"/>
+  <joint name="imu_joint" type="fixed">
+    <origin
+      xyz="0.2375 0 0.108"
+      rpy="3.1416 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="imu" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+
+  <!-- camera,option types: astras or csi72, depending on env CAMERA_TYPE-->
+  <xacro:if value="${camera_type == 'astras'}">
+    <link name="camera_link">
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://ackermann_description/meshes/camera_link.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="1 1 1 1" />
+        </material>
+      </visual>
+    </link>
+    <joint name="camera_joint" type="fixed">
+      <origin
+        xyz="0.334 0.00016931 0.18705"
+        rpy="0 0 0" />
+      <parent
+        link="base_link" />
+      <child
+        link="camera_link" />
+      <axis
+        xyz="0 0 0" />
+    </joint>
+  </xacro:if>
+
+  <xacro:if value="${camera_type == 'csi72'}">
+    <link name="base_camera_link">
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://ackermann_description/meshes/base_camera_link.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="1 1 1 1" />
+        </material>
+      </visual>
+    </link>
+    <joint name="base_camera_joint" type="fixed">
+      <origin
+        xyz="0.29283 0 0.18333"
+        rpy="0 0 0" />
+      <parent
+        link="base_link" />
+      <child
+        link="base_camera_link" />
+      <axis
+        xyz="0 0 0" />
+    </joint>
+  </xacro:if>
+
+  <!-- define lidar -->
+  <xacro:macro name="lidar" params="name *joint_origin *joint_axis">
+    <link name="base_laser_link">
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://ackermann_description/meshes/${name}_link.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="1 1 1 1" />
+        </material>
+      </visual>
+    </link>
+    <joint name="base_laser_joint" type="fixed">
+      <xacro:insert_block name="joint_origin"/>
+      <parent
+        link="base_link" />
+      <child
+        link="base_laser_link" />
+      <xacro:insert_block name="joint_axis"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- instantiate lidar -->
+  <xacro:if value="${lidar_type in ['nvilidar', 'vp300']}">
+    <xacro:lidar name="nvilidar">
+      <origin
+        xyz="0.2285 -0.00018251 0.216"
+        rpy="0 0 0" />
+      <axis
+        xyz="0 0 0" />
+    </xacro:lidar>
+  </xacro:if>
+  <xacro:if value="${lidar_type == 'rplidar'}">
+    <xacro:lidar name="rplidar">
+      <origin
+        xyz="0.22896 -0.0019566 0.20367"
+        rpy="0 0 -3.1416" />
+      <axis
+        xyz="0 0 0" />
+    </xacro:lidar>
+  </xacro:if>
+  <xacro:if value="${lidar_type == 'rplidar_s2'}">
+    <xacro:lidar name="rplidar_s2">
+      <origin
+        xyz="0.221 0 0.1902"
+        rpy="0 0 -3.1416" />
+      <axis
+        xyz="0 0 0" />
+    </xacro:lidar>
+  </xacro:if>
+
+</robot>

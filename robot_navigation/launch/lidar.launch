@@ -1,0 +1,11 @@
+<launch>
+    <!-- robot frame --> 
+    <arg name="lidar_type"       default="$(env LIDAR_TYPE)" />   
+    <arg name="lidar_frame" default="base_laser_link"/>  
+
+    <include file="$(find robot_navigation)/launch/lidar/$(arg lidar_type).launch">
+        <arg name="lidar_frame"            value="$(arg lidar_frame)"/>
+    </include>
+
+
+</launch>

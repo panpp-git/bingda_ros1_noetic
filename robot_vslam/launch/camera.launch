@@ -1,0 +1,11 @@
+<launch>
+    <!--robot bast type use different tf value-->
+    <arg name="base_type"       default="$(env BASE_TYPE)" />
+    <!-- robot frame -->
+    <!-- <arg name="base_frame"       default="base_link" />     -->
+    <arg name="camera_type"       default="$(env CAMERA_TYPE)" />   
+    <!-- <arg name="camera_frame" default="camera_link"/>   -->
+
+    <include file="$(find robot_vslam)/launch/camera/$(arg camera_type).launch"/>
+
+</launch>

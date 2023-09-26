@@ -1,0 +1,18 @@
+obstacle_range: 5.0
+raytrace_range: 5.5
+
+footprint: [ [-0.09,-0.25], [0.65,-0.25], [0.65,0.25], [-0.09,0.25] ]
+
+inflation_radius: 0.46
+cost_scaling_factor: 3.3
+transform_tolerance: 0.13
+
+observation_sources: scan
+scan:
+  data_type: LaserScan
+  topic: scan
+  marking: true
+  clearing: true
+
+  
+map_type: costmap

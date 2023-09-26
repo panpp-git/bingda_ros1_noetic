@@ -1,0 +1,22 @@
+<launch>
+    <arg name="robot_name" default=""/>
+    <param name="robot_description" command="$(find xacro)/xacro --inorder '$(find ackermann_description)/urdf/robot_description.urdf'"/>
+
+    <group if="$(eval robot_name == '')">
+      <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
+          <param name="robot_description" value="robot_description"/>
+      </node>
+    </group>
+
+    <!-- if you need the tf of wheels, uncomment the next line -->
+    <!-- <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/> -->
+
+    <group unless="$(eval robot_name == '')">
+      <group ns="$(arg robot_name)">
+        <param name="tf_prefix" value="$(arg robot_name)" />
+        <param name="robot_description" command="$(find xacro)/xacro --inorder $(find ackermann_description)/urdf/robot_description.urdf" />
+        <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+      </group>
+    </group>
+
+</launch>
