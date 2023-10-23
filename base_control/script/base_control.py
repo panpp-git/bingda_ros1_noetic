@@ -200,6 +200,17 @@ class BaseControl:
         if(self.pub_imu):            
             self.imu_pub = rospy.Publisher(self.imu_topic,Imu,queue_size=10)
             self.timer_imu = rospy.Timer(rospy.Duration(1.0/self.imu_freq),self.timerIMUCB) 
+        if self.pub_sonar:
+            if sonar_num > 0:
+                self.range_pub1 = rospy.Publisher('sonar_1',Range,queue_size=3)
+            if sonar_num > 1:    
+                self.range_pub2 = rospy.Publisher('sonar_2',Range,queue_size=3)   
+            if sonar_num > 2:    
+                self.range_pub3 = rospy.Publisher('sonar_3',Range,queue_size=3)   
+            if sonar_num > 3:    
+                self.range_pub4 = rospy.Publisher('sonar_4',Range,queue_size=3)                                   
+            if sonar_num > 0:  
+                self.timer_sonar = rospy.Timer(rospy.Duration(100.0/1000),self.timerSonarCB)                          
         self.getVersion()
 
         #move base imu initialization need about 2s,during initialization,move base system is blocked
@@ -434,6 +445,58 @@ class BaseControl:
         msg.orientation.z = float(ctypes.c_int16(self.Quat[3]).value/10000.0)
 
         self.imu_pub.publish(msg)  
+
+    #Sonar Timer callback function to get battery info
+    def timerSonarCB(self,event):
+        outputdata = [0x5a, 0x06, 0x01, 0x19, 0x00, 0xd4] #0xd4 is CRC-8 value
+        while(self.serialIDLE_flag):
+            time.sleep(0.01)
+        self.serialIDLE_flag = 3
+        try:
+            while self.serial.out_waiting:
+                pass
+            self.serial.write(outputdata)
+        except:
+            rospy.logerr("Sonar Command Send Faild")
+        self.serialIDLE_flag = 0
+        msg = Range()
+        msg.header.stamp = self.current_time
+        msg.field_of_view = 0.26 #about 15 degree
+        msg.max_range = 2.5
+        msg.min_range = 0.01
+        # Sonar 1
+        msg.header.frame_id = 'Sonar_1'
+        if self.Sonar[0] == 0xff:
+            msg.range = float('inf') 
+        else:
+            msg.range = self.Sonar[0] / 100.0
+        self.range_pub1.publish(msg)
+
+        # Sonar 2
+        if sonar_num > 1:   
+            if self.Sonar[1] == 0xff:
+                msg.range = float('inf') 
+            else:
+                msg.range = self.Sonar[1] / 100.0
+            msg.header.frame_id = 'Sonar_2'
+            self.range_pub2.publish(msg)
+        # Sonar 3
+        if sonar_num > 2:   
+            if self.Sonar[1] == 0xff:
+                msg.range = float('inf') 
+            else:
+                msg.range = self.Sonar[2] / 100.0
+            msg.header.frame_id = 'Sonar_3'
+            self.range_pub3.publish(msg)
+        # Sonar 4
+        if sonar_num > 3:   
+            if self.Sonar[1] == 0xff:
+                msg.range = float('inf') 
+            else:
+                msg.range = self.Sonar[3] / 100.0
+            msg.header.frame_id = 'Sonar_4'
+            self.range_pub4.publish(msg)            
+
 
     #Communication Timer callback to handle receive data
     def timerCommunicationCB(self,event):
