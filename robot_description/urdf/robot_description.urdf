@@ -232,6 +232,16 @@
     </xacro:lidar>
   </xacro:if>
 
+  <xacro:if value="${lidar_type == 'rplidar_c1'}">
+    <xacro:lidar name="rplidar">
+      <origin
+        xyz="0.012833 0 0.1509"
+        rpy="0 0 -3.1416" />
+      <axis
+        xyz="0 0 0" />
+    </xacro:lidar>
+  </xacro:if>
+
   <xacro:if value="${lidar_type in ['nvilidar', 'vp300']}">
     <xacro:lidar name="nvilidar">
     <origin
