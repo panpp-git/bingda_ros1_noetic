@@ -8,21 +8,9 @@
 
     <include file="$(find robot_vslam)/launch/camera/$(arg camera_type).launch"/>
 
-    <group if="$(eval base_type == 'NanoRobot_Pro')">
+    <group if="$(eval base_type == 'Lizard')">
         <node pkg="tf" type="static_transform_publisher" name="base_footprint_to_camera"
-            args="0.0015 0.0 0.140 0.0 0.0 0.0 $(arg base_frame) $(arg camera_frame) 20">
-        </node>
-    </group>
-
-    <group if="$(eval base_type == 'NanoCar_Pro')">
-        <node pkg="tf" type="static_transform_publisher" name="base_footprint_to_camera"
-            args="0.140 0.0 0.093 0 0.0 0.0 $(arg base_frame) $(arg camera_frame) 20">
-        </node>
-    </group>
-            
-    <group if="$(eval base_type == 'NanoOmni')">
-        <node pkg="tf" type="static_transform_publisher" name="base_footprint_to_camera"
-            args="0.140 0.0 0.093 0 0.0 0.0 $(arg base_frame) $(arg camera_frame) 20">
+            args="0.25 0.0 0.215 0.0 0.0 0.0 $(arg base_frame) $(arg camera_frame) 20">
         </node>
     </group>
 

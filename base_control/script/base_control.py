@@ -136,7 +136,7 @@ class BaseControl:
         self.Sonar = [0,0,0,0]
         self.movebase_firmware_version = [0,0,0]
         self.movebase_hardware_version = [0,0,0]
-        self.movebase_type = ["NanoCar","NanoRobot","4WD_OMNI","4WD","RC_ACKERMAN"]
+        self.movebase_type = ["NanoCar","NanoRobot","4WD_OMNI","4WD_2AKM","RC_ACKERMAN"]
         self.motor_type = ["25GA370","37GB520","TT48","RS365","RS540"]
         self.last_cmd_vel_time = rospy.Time.now()
         self.last_ackermann_cmd_time = rospy.Time.now()
