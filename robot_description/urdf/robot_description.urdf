@@ -292,7 +292,7 @@
     </joint>
   </xacro:if>
 
-  <xacro:if value="${camera_type == 'astra_pro'}">
+  <xacro:if value="${camera_type == 'astrapro'}">
     <link name="camera_link">
       <visual>
         <origin
